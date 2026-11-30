@@ -16,8 +16,7 @@ never fails silently.
 """
 import io, os, re, sys
 
-MAC = re.compile(r"\\(qimg|qitem|qtext|qblk)\{UGLYHACK")
-Q2 = re.compile(r"\\(qimg|qitem|qtext|qblk)\{(.*?)\}\{")
+MAC = re.compile(r"\\(qimg|qitem|qtext|qblk)\{(.*?)\}\{")
 
 
 def main():
@@ -35,7 +34,7 @@ def main():
 
     out, used = [], set()
     for line in io.open(path, encoding="utf-8").read().split("\n"):
-        m = Q2.match(line)
+        m = MAC.match(line)
         if m:
             label = m.group(2)
             for i, (key, stem, wid, img) in enumerate(rows):
